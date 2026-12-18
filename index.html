@@ -3,103 +3,374 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#c62828">
-<title>Daily Messages</title>
-<link rel="stylesheet" href="css/style.css">
+<meta name="theme-color" content="#050b16">
+<title>CSVN Daily Messages | Corporate Services & Vendor Network</title>
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',system-ui,sans-serif}
+:root{--navy:#050b16;--blue:#0096e6;--sky:#38bdf8;--bg:#eef2f7;--muted:#64748b;--line:#dbe7f3}
+body{background:var(--bg);color:#0f172a}
+.hidden{display:none!important}
+button{cursor:pointer;border:0}
+input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fff;outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,150,230,.18)}
+.logo{font-weight:900;letter-spacing:-1.5px;line-height:1;color:#fff}
+.logo span{color:var(--blue)}
+.btn-primary{width:100%;padding:14px;border-radius:12px;background:linear-gradient(135deg,#0ea5e9,var(--blue));color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 20px rgba(0,150,230,.3)}
+.btn-primary:active{transform:scale(.99)}
+
+/* LOGIN */
+.login-wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(700px 400px at 80% -10%,rgba(0,150,230,.45),transparent 60%),linear-gradient(180deg,var(--navy) 0 42%,var(--bg) 42%)}
+.login-box{width:100%;max-width:420px;background:#fff;border-radius:22px;padding:34px 26px 24px;border-top:6px solid var(--blue);box-shadow:0 24px 55px rgba(5,11,22,.28);text-align:center}
+.login-box .logo{color:var(--navy);font-size:54px}
+.logo-bar{width:54px;height:5px;border-radius:99px;background:var(--blue);margin:12px auto 16px}
+.login-box h1{font-size:23px;line-height:1.25}
+.subtitle{color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:.7px;font-size:11px;margin-top:6px}
+.login-tagline{color:var(--muted);font-size:14px;margin:10px 0 22px}
+.login-form{display:grid;gap:12px;text-align:left}
+.input-group{position:relative}
+.input-group i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:14px}
+.input-group input{padding-left:40px}
+.error-msg{color:#dc2626;font-size:13px;min-height:18px;text-align:center;font-weight:600}
+.login-points{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:11px;font-weight:600}
+.login-points i{color:var(--navy)}
+.login-footer{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.login-footer a{color:var(--blue);font-weight:800;text-decoration:none}
+
+/* APP */
+.app-header{position:sticky;top:0;z-index:50;background:#000;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:3px solid var(--blue)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand .logo{font-size:30px}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-name{font-weight:800;font-size:16px;white-space:nowrap}
+.brand-tagline{color:var(--sky);font-size:10px;white-space:nowrap}
+.header-actions{display:flex;gap:8px}
+.icon-btn{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);font-size:15px}
+.controls{position:sticky;top:67px;z-index:40;background:rgba(238,242,247,.96);backdrop-filter:blur(8px);padding:12px 14px 10px;border-bottom:1px solid var(--line)}
+.controls-in{max-width:980px;margin:auto;display:grid;gap:10px}
+.segmented{display:grid;grid-template-columns:1fr 1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:13px;padding:4px}
+.segmented button{padding:10px;border-radius:10px;background:transparent;font-weight:700;color:var(--muted)}
+.segmented button.active{background:var(--navy);color:#fff}
+.search-box{position:relative}
+.search-box i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#94a3b8}
+.search-box input{padding-left:40px;padding-right:42px;border-radius:13px}
+.clear-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--bg);color:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;padding:9px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:13px;color:#334155}
+.chips button i{margin-right:6px;color:#111}
+.chips button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips button.active i{color:#fff}
+.container{max-width:980px;margin:auto;padding:16px 14px 10px}
+
+/* DETAILS */
+.details-form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 10px 28px rgba(15,23,42,.07)}
+.details-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.details-head h3{font-size:17px}
+.close-btn{width:34px;height:34px;border-radius:50%;background:var(--bg)}
+.welcome{background:#e0f2fe;border:1px solid #bae6fd;border-radius:13px;padding:13px;margin:10px 0;font-size:13px}
+.hint{color:var(--muted);font-size:13px;margin-bottom:12px}
+.details-form .grid{display:grid;gap:10px}
+.preview{background:var(--navy);color:#e2e8f0;border-radius:13px;padding:13px;font-size:13px;white-space:pre-wrap;margin:12px 0;line-height:1.55}
+.preview b{color:var(--sky)}
+
+/* CARDS */
+#messageList{display:grid;gap:14px}
+@media(min-width:760px){#messageList{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:18px;padding:17px;box-shadow:0 8px 24px rgba(15,23,42,.06);display:flex;flex-direction:column}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.pill{background:var(--navy);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px}
+.pill i{color:var(--sky);margin-right:5px}
+.date{color:var(--muted);font-size:12px;font-weight:600}
+.card h3{font-size:16px;margin-bottom:8px}
+.msg{color:#334155;font-size:14.5px;line-height:1.65;white-space:pre-wrap;flex:1}
+.card-actions{display:grid;grid-template-columns:1.3fr 1fr;gap:9px;margin-top:15px}
+.copy-btn{padding:12px;border-radius:11px;background:var(--blue);color:#fff;font-weight:700}
+.wa-btn{padding:12px;border-radius:11px;background:#fff;border:1.5px solid var(--navy);color:var(--navy);font-weight:700}
+.wa-btn i{color:#16a34a;margin-right:6px}
+.empty{text-align:center;color:var(--muted);padding:45px 15px;background:#fff;border-radius:18px;border:1px dashed #cbd5e1}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 10px 32px}
+.footer a{color:var(--blue);font-weight:800;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--navy);color:#fff;padding:13px 20px;border-radius:99px;font-weight:700;font-size:14px;z-index:99;transition:.3s;box-shadow:0 14px 35px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:480px){.brand-tagline{display:none}.brand .logo{font-size:25px}.brand-name{font-size:14px}.controls{top:62px}}
+</style>
 </head>
 <body>
 
-<!-- ================= LOGIN ================= -->
+<!-- LOGIN -->
 <div id="loginScreen" class="login-wrap">
   <div class="login-box">
-    <div class="login-header">
-      <img src="assets/logo.png" alt="Logo" class="login-logo">
-      <h2>Daily Messages</h2>
-      <p class="subtitle">Login to your account</p>
-    </div>
-    <div class="login-form">
-      <div class="input-group">
-        <span class="input-icon">👤</span>
-        <input id="usernameInput" type="text" placeholder="Username" autocomplete="username">
-      </div>
-      <div class="input-group">
-        <span class="input-icon">🔒</span>
-        <input id="passwordInput" type="password" placeholder="Password" autocomplete="current-password">
-      </div>
+    <div class="logo">CS<span>VN</span></div>
+    <div class="logo-bar"></div>
+    <h1>CSVN Daily Messages</h1>
+    <p class="subtitle">Corporate Services &amp; Vendor Network</p>
+    <p class="login-tagline">Login to your vendor account</p>
+    <form class="login-form" onsubmit="handleLogin(event)">
+      <div class="input-group"><i class="fa-solid fa-user"></i><input id="usernameInput" placeholder="Username" autocomplete="username"></div>
+      <div class="input-group"><i class="fa-solid fa-lock"></i><input id="passwordInput" type="password" placeholder="Password" autocomplete="current-password"></div>
       <div id="loginError" class="error-msg"></div>
-      <button onclick="handleLogin()" class="btn-primary">Login →</button>
+      <button class="btn-primary">Login to CSVN <i class="fa-solid fa-arrow-right"></i></button>
+    </form>
+    <div class="login-points">
+      <span><i class="fa-solid fa-message"></i> Ready Messages</span>
+      <span><i class="fa-solid fa-language"></i> मराठी • English • हिन्दी</span>
+      <span><i class="fa-solid fa-copy"></i> Copy with Your Details</span>
     </div>
-    <div class="login-footer">
-      <span>Powered by</span>
-      <a href="http://pcmcdiary.com" target="_blank" rel="noopener">pcmcdiary.com</a>
-    </div>
+    <div class="login-footer">Powered by <a href="https://www.csvn.in" target="_blank">CSVN • csvn.in</a></div>
   </div>
 </div>
 
-<!-- ================= MAIN APP ================= -->
-<div id="appScreen" class="app hidden">
-
+<!-- APP -->
+<div id="appScreen" class="hidden">
   <header class="app-header">
     <div class="brand">
-      <img src="assets/logo.png" alt="Logo" class="brand-logo">
-      <span class="brand-name">Daily Messages</span>
+      <div class="logo">CS<span>VN</span></div>
+      <div class="brand-text">
+        <span class="brand-name">CSVN Daily Messages</span>
+        <span class="brand-tagline">Corporate Services &amp; Vendor Network</span>
+      </div>
     </div>
     <div class="header-actions">
-      <button class="icon-btn" onclick="toggleDetailsForm()" aria-label="Details">🏢</button>
-      <button class="icon-btn" onclick="logout()" aria-label="Logout">⎋</button>
+      <button class="icon-btn" onclick="toggleDetails()" title="Business Details"><i class="fa-solid fa-building"></i></button>
+      <button class="icon-btn" onclick="logout()" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
     </div>
   </header>
 
-  <div class="controls-sticky">
+  <div class="controls"><div class="controls-in">
     <div class="segmented">
-      <button data-lang="mr" class="active" onclick="setLang('mr')">मराठी</button>
+      <button data-lang="mr" onclick="setLang('mr')">मराठी</button>
       <button data-lang="en" onclick="setLang('en')">English</button>
       <button data-lang="hi" onclick="setLang('hi')">हिन्दी</button>
     </div>
     <div class="search-box">
-      <span class="search-icon">🔍</span>
-      <input id="searchInput" type="text" placeholder="Search messages..." oninput="onSearchInput(this.value)">
-      <button class="clear-search hidden" id="clearSearchBtn" onclick="clearSearch()" aria-label="Clear">✕</button>
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input id="searchInput" placeholder="Search messages..." oninput="onSearch(this.value)">
+      <button id="clearBtn" class="clear-btn hidden" onclick="clearSearch()"><i class="fa-solid fa-xmark"></i></button>
     </div>
-    <div class="chips-wrap">
-      <button data-cat="all" class="active" onclick="setCategory('all')">All</button>
-      <button data-cat="business" onclick="setCategory('business')">💼 Business</button>
-      <button data-cat="maharashtra" onclick="setCategory('maharashtra')">🚩 Maharashtra</button>
-      <button data-cat="festival" onclick="setCategory('festival')">🎉 Festivals</button>
-      <button data-cat="saint" onclick="setCategory('saint')">🙏 Saints</button>
-      <button data-cat="maharaj" onclick="setCategory('maharaj')">👑 Maharaj</button>
-      <button data-cat="world" onclick="setCategory('world')">🌏 World Days</button>
-    </div>
-  </div>
+    <div class="chips" id="chips"></div>
+  </div></div>
 
-  <div class="container">
-    <div id="detailsForm" class="details-form hidden">
-      <div class="details-header">
-        <h3 id="detailsTitle">🏢 Business Details</h3>
-        <button class="close-btn" onclick="toggleDetailsForm()">✕</button>
+  <main class="container">
+    <section id="detailsForm" class="details-form hidden">
+      <div class="details-head"><h3><i class="fa-solid fa-building"></i> Business Details</h3><button class="close-btn" onclick="toggleDetails()"><i class="fa-solid fa-xmark"></i></button></div>
+      <div id="welcomeBanner" class="welcome hidden"><b>Welcome to CSVN!</b><br>Please fill your business details once. They will be added to every message you copy.</div>
+      <p class="hint">Saved on your device only. Auto-added below every copied / WhatsApp message.</p>
+      <div class="grid">
+        <input id="bizName" placeholder="Business Name *" oninput="updatePreview()">
+        <input id="bizPhone" placeholder="Phone (e.g. +91 98XXX XXXXX) *" oninput="updatePreview()">
+        <input id="bizWebsite" placeholder="Website / CSVN Profile Link" oninput="updatePreview()">
+        <input id="bizAddress" placeholder="Location (e.g. Pune, Maharashtra)" oninput="updatePreview()">
+        <input id="bizMapLink" placeholder="Google Review / Map Link" oninput="updatePreview()">
       </div>
-      <div id="welcomeBanner" class="welcome-banner hidden">
-        <span class="welcome-icon">🎉</span>
-        <div>
-          <strong>Welcome!</strong>
-          <div class="welcome-sub">Please fill your business details once. They will be added to every message you copy.</div>
-        </div>
-      </div>
-      <p class="hint">These details are saved on your device and auto-added to every message.</p>
-      <input id="bizName" placeholder="Business Name (e.g., Sachin Ambekar Consulting) *">
-      <input id="bizPhone" placeholder="Phone (e.g., +91 88888 01437) *">
-      <input id="bizWebsite" placeholder="Website (e.g., www.sachinambekar.in)">
-      <input id="bizAddress" placeholder="Location (e.g., Nigdi, Pune)">
-      <input id="bizMapLink" placeholder="Google Review / Map Link" inputmode="url">
-      <button id="saveDetailsBtn" onclick="saveDetails()" class="btn-primary">💾 Save Details</button>
-    </div>
+      <div class="preview" id="preview"></div>
+      <button class="btn-primary" onclick="saveDetails()"><i class="fa-solid fa-floppy-disk"></i> Save Details</button>
+    </section>
+
     <div id="messageList"></div>
-  </div>
+    <div class="footer"><b>CSVN</b> • Corporate Services &amp; Vendor Network • <a href="https://www.csvn.in" target="_blank">csvn.in</a></div>
+  </main>
 </div>
 
-<script src="data/credentials.js"></script>
-<script src="data/messages-data.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/app.js"></script>
+<div id="toast" class="toast"></div>
+
+<script>
+/* ===== EDIT HERE: LOGIN USERS ===== */
+const USERS = [
+  { u:"csvn",  p:"1234" },
+  { u:"admin", p:"admin123" }
+];
+
+/* ===== EDIT HERE: ADD YOUR MESSAGES ===== */
+const MESSAGES = [
+{id:1,cat:"business",date:"Daily",
+ title:{mr:"सुप्रभात - व्यवसाय संदेश",en:"Good Morning - Business",hi:"सुप्रभात - व्यवसाय संदेश"},
+ text:{mr:"🌅 सुप्रभात!\nनवीन दिवस म्हणजे नवीन संधी.\nतुमच्या विश्वासाबद्दल मनापासून धन्यवाद. आजही आम्ही उत्तम सेवा देण्यासाठी तयार आहोत.",
+       en:"🌅 Good Morning!\nA new day means a new opportunity.\nThank you for your trust. We are ready to serve you with our best today as well.",
+       hi:"🌅 सुप्रभात!\nनया दिन मतलब नया अवसर।\nआपके विश्वास के लिए धन्यवाद। आज भी हम आपकी सेवा के लिए तैयार हैं।"}},
+{id:2,cat:"business",date:"Daily",
+ title:{mr:"ग्राहकांचे आभार",en:"Thank You Customers",hi:"ग्राहकों का धन्यवाद"},
+ text:{mr:"🙏 मनापासून धन्यवाद!\nतुमचा विश्वास हीच आमची खरी कमाई आहे.\nपुढेही असेच प्रेम आणि साथ लाभो, हीच अपेक्षा.",
+       en:"🙏 Thank You So Much!\nYour trust is our real earning.\nWe look forward to your continued love and support.",
+       hi:"🙏 दिल से धन्यवाद!\nआपका विश्वास ही हमारी असली कमाई है।\nआगे भी आपका साथ बना रहे, यही उम्मीद है।"}},
+{id:3,cat:"business",date:"Offer",
+ title:{mr:"आजची खास ऑफर",en:"Today's Special Offer",hi:"आज का खास ऑफर"},
+ text:{mr:"🎉 आजची खास ऑफर!\nमर्यादित कालावधीसाठी खास सवलत सुरू आहे.\nअधिक माहितीसाठी आजच संपर्क करा.",
+       en:"🎉 Today's Special Offer!\nSpecial discount available for a limited period.\nContact us today for more details.",
+       hi:"🎉 आज का खास ऑफर!\nसीमित समय के लिए खास छूट शुरू है।\nअधिक जानकारी के लिए आज ही संपर्क करें।"}},
+{id:4,cat:"maharashtra",date:"1 May",
+ title:{mr:"महाराष्ट्र दिन",en:"Maharashtra Day",hi:"महाराष्ट्र दिन"},
+ text:{mr:"🚩 महाराष्ट्र दिनाच्या हार्दिक शुभेच्छा!\nजय महाराष्ट्र!",
+       en:"🚩 Happy Maharashtra Day!\nJai Maharashtra!",
+       hi:"🚩 महाराष्ट्र दिन की हार्दिक शुभकामनाएँ!\nजय महाराष्ट्र!"}},
+{id:5,cat:"festival",date:"Festival",
+ title:{mr:"सणाच्या शुभेच्छा",en:"Festival Wishes",hi:"त्योहार की शुभकामनाएँ"},
+ text:{mr:"🎉 सणाच्या हार्दिक शुभेच्छा!\nतुमच्या आयुष्यात सुख, समृद्धी आणि आरोग्य नांदो.",
+       en:"🎉 Happy Festival!\nMay your life be filled with happiness, prosperity and good health.",
+       hi:"🎉 त्योहार की हार्दिक शुभकामनाएँ!\nआपके जीवन में सुख, समृद्धि और स्वास्थ्य बना रहे।"}},
+{id:6,cat:"saint",date:"Sant Tukaram",
+ title:{mr:"संत तुकाराम महाराज",en:"Sant Tukaram Maharaj",hi:"संत तुकाराम महाराज"},
+ text:{mr:"🙏 \"वृक्षवल्ली आम्हा सोयरे वनचरे\"\n- संत तुकाराम महाराज\nनिसर्गावर प्रेम करा, निसर्ग तुम्हाला भरभरून देईल.",
+       en:"🙏 \"Trees and nature are our true companions.\"\n- Sant Tukaram Maharaj\nLove nature, and nature will give you abundantly.",
+       hi:"🙏 \"वृक्ष और प्रकृति हमारे सच्चे साथी हैं।\"\n- संत तुकाराम महाराज\nप्रकृति से प्रेम करें, प्रकृति आपको भरपूर देगी।"}},
+{id:7,cat:"saint",date:"Sant Dnyaneshwar",
+ title:{mr:"संत ज्ञानेश्वर महाराज",en:"Sant Dnyaneshwar Maharaj",hi:"संत ज्ञानेश्वर महाराज"},
+ text:{mr:"🙏 \"हे विश्वचि माझे घर\"\n- संत ज्ञानेश्वर महाराज\nसर्वांशी प्रेमाने वागा, हेच खरे जीवन.",
+       en:"🙏 \"This whole world is my home.\"\n- Sant Dnyaneshwar Maharaj\nTreat everyone with love, that is true living.",
+       hi:"🙏 \"यह पूरा विश्व ही मेरा घर है।\"\n- संत ज्ञानेश्वर महाराज\nसबसे प्रेम से व्यवहार करें, यही सच्चा जीवन है।"}},
+{id:8,cat:"maharaj",date:"19 Feb",
+ title:{mr:"छत्रपती शिवाजी महाराज जयंती",en:"Chhatrapati Shivaji Maharaj Jayanti",hi:"छत्रपति शिवाजी महाराज जयंती"},
+ text:{mr:"👑 छत्रपती शिवाजी महाराज जयंतीच्या हार्दिक शुभेच्छा!\nजय भवानी, जय शिवाजी! 🚩",
+       en:"👑 Happy Chhatrapati Shivaji Maharaj Jayanti!\nJai Bhavani, Jai Shivaji! 🚩",
+       hi:"👑 छत्रपति शिवाजी महाराज जयंती की हार्दिक शुभकामनाएँ!\nजय भवानी, जय शिवाजी! 🚩"}},
+{id:9,cat:"world",date:"5 June",
+ title:{mr:"जागतिक पर्यावरण दिन",en:"World Environment Day",hi:"विश्व पर्यावरण दिवस"},
+ text:{mr:"🌏 जागतिक पर्यावरण दिनाच्या शुभेच्छा!\nएक झाड लावा, भविष्य वाचवा. 🌱",
+       en:"🌏 Happy World Environment Day!\nPlant a tree, save the future. 🌱",
+       hi:"🌏 विश्व पर्यावरण दिवस की शुभकामनाएँ!\nएक पेड़ लगाएँ, भविष्य बचाएँ। 🌱"}},
+{id:10,cat:"world",date:"21 June",
+ title:{mr:"आंतरराष्ट्रीय योग दिन",en:"International Yoga Day",hi:"अंतरराष्ट्रीय योग दिवस"},
+ text:{mr:"🧘 आंतरराष्ट्रीय योग दिनाच्या शुभेच्छा!\nरोज योग करा, निरोगी रहा.",
+       en:"🧘 Happy International Yoga Day!\nDo yoga daily, stay healthy.",
+       hi:"🧘 अंतरराष्ट्रीय योग दिवस की शुभकामनाएँ!\nरोज योग करें, स्वस्थ रहें।"}}
+];
+
+const CATS = [
+ {id:"all",label:"All",icon:"fa-border-all"},
+ {id:"business",label:"Business",icon:"fa-briefcase"},
+ {id:"maharashtra",label:"Maharashtra",icon:"fa-flag"},
+ {id:"festival",label:"Festivals",icon:"fa-gift"},
+ {id:"saint",label:"Saints",icon:"fa-hands-praying"},
+ {id:"maharaj",label:"Maharaj",icon:"fa-crown"},
+ {id:"world",label:"World Days",icon:"fa-earth-asia"}
+];
+const PLACEHOLDER = {mr:"संदेश शोधा...",en:"Search messages...",hi:"संदेश खोजें..."};
+
+let lang = localStorage.getItem("csvn_dm_lang") || "mr";
+let cat = "all", query = "";
+const $ = id => document.getElementById(id);
+const esc = s => String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* AUTH */
+function handleLogin(e){
+  e.preventDefault();
+  const u=$("usernameInput").value.trim(), p=$("passwordInput").value;
+  if(USERS.some(x=>x.u===u && x.p===p)){
+    localStorage.setItem("csvn_dm_session",u);
+    $("loginError").textContent=""; showApp();
+  } else $("loginError").textContent="Wrong username or password";
+}
+function logout(){ localStorage.removeItem("csvn_dm_session"); location.reload(); }
+function showApp(){
+  $("loginScreen").classList.add("hidden");
+  $("appScreen").classList.remove("hidden");
+  loadDetails(); renderChips(); setLang(lang);
+  if(!getDetails().name){
+    $("detailsForm").classList.remove("hidden");
+    $("welcomeBanner").classList.remove("hidden");
+  }
+}
+
+/* FILTERS */
+function renderChips(){
+  $("chips").innerHTML = CATS.map(c=>
+    `<button data-cat="${c.id}" class="${cat===c.id?'active':''}" onclick="setCategory('${c.id}')"><i class="fa-solid ${c.icon}"></i>${c.label}</button>`
+  ).join("");
+}
+function setCategory(c){ cat=c; renderChips(); render(); }
+function setLang(l){
+  lang=l; localStorage.setItem("csvn_dm_lang",l);
+  document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
+  $("searchInput").placeholder = PLACEHOLDER[l];
+  render();
+}
+function onSearch(v){ query=v.trim().toLowerCase(); $("clearBtn").classList.toggle("hidden",!query); render(); }
+function clearSearch(){ $("searchInput").value=""; onSearch(""); }
+
+/* DETAILS */
+function getDetails(){
+  try{ return JSON.parse(localStorage.getItem("csvn_dm_details")) || {}; }catch(e){ return {}; }
+}
+function loadDetails(){
+  const d=getDetails();
+  $("bizName").value=d.name||""; $("bizPhone").value=d.phone||"";
+  $("bizWebsite").value=d.website||""; $("bizAddress").value=d.address||"";
+  $("bizMapLink").value=d.map||""; updatePreview();
+}
+function signature(d){
+  if(!d.name && !d.phone) return "";
+  let s="\n\n—";
+  if(d.name) s+=`\n*${d.name}*`;
+  if(d.phone) s+=`\nCall: ${d.phone}`;
+  if(d.website) s+=`\n${d.website}`;
+  if(d.address) s+=`\n${d.address}`;
+  if(d.map) s+=`\n${d.map}`;
+  return s;
+}
+function updatePreview(){
+  const d={name:$("bizName").value.trim(),phone:$("bizPhone").value.trim(),website:$("bizWebsite").value.trim(),address:$("bizAddress").value.trim(),map:$("bizMapLink").value.trim()};
+  $("preview").innerHTML = "<b>Preview:</b>" + esc(signature(d) || "\nYour business details will appear here");
+}
+function saveDetails(){
+  const d={name:$("bizName").value.trim(),phone:$("bizPhone").value.trim(),website:$("bizWebsite").value.trim(),address:$("bizAddress").value.trim(),map:$("bizMapLink").value.trim()};
+  if(!d.name || !d.phone) return toast("Business Name and Phone required");
+  localStorage.setItem("csvn_dm_details",JSON.stringify(d));
+  $("welcomeBanner").classList.add("hidden");
+  toast("Details saved");
+}
+function toggleDetails(){
+  $("detailsForm").classList.toggle("hidden");
+  if(!$("detailsForm").classList.contains("hidden")) $("detailsForm").scrollIntoView({behavior:"smooth"});
+}
+
+/* MESSAGES */
+function render(){
+  const list = MESSAGES.filter(m =>
+    (cat==="all" || m.cat===cat) &&
+    (!query || JSON.stringify(m).toLowerCase().includes(query))
+  );
+  $("messageList").innerHTML = list.length ? list.map(m=>{
+    const c = CATS.find(x=>x.id===m.cat) || CATS[0];
+    return `<article class="card">
+      <div class="card-top"><span class="pill"><i class="fa-solid ${c.icon}"></i>${c.label}</span><span class="date">${esc(m.date)}</span></div>
+      <h3>${esc(m.title[lang])}</h3>
+      <div class="msg">${esc(m.text[lang])}</div>
+      <div class="card-actions">
+        <button class="copy-btn" onclick="copyMsg(${m.id},this)"><i class="fa-solid fa-copy"></i> Copy Message</button>
+        <button class="wa-btn" onclick="shareWA(${m.id})"><i class="fa-brands fa-whatsapp"></i>WhatsApp</button>
+      </div>
+    </article>`;
+  }).join("") : `<div class="empty">No messages found.<br>Try another search or category.</div>`;
+}
+function fullText(id){
+  const m=MESSAGES.find(x=>x.id===id);
+  return m.text[lang] + signature(getDetails());
+}
+async function copyMsg(id,btn){
+  const text=fullText(id);
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){
+    const t=document.createElement("textarea"); t.value=text; document.body.appendChild(t);
+    t.select(); document.execCommand("copy"); t.remove();
+  }
+  const old=btn.innerHTML;
+  btn.innerHTML='<i class="fa-solid fa-check"></i> Copied';
+  setTimeout(()=>btn.innerHTML=old,1500);
+  toast(getDetails().name ? "Copied with your business details" : "Copied. Add business details from top icon");
+}
+function shareWA(id){
+  window.open("https://wa.me/?text="+encodeURIComponent(fullText(id)),"_blank");
+}
+let toastTimer;
+function toast(msg){
+  const t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2400);
+}
+
+/* START */
+if(localStorage.getItem("csvn_dm_session")) showApp();
+</script>
 </body>
 </html>
